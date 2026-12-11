@@ -16,16 +16,15 @@ const CustomCursor = () => {
 
     let mouseX = -100;
     let mouseY = -100;
-    let ringX = -100;
-    let ringY = -100;
-    let frame = 0;
 
     document.documentElement.classList.add("custom-cursor");
 
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+      const transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+      dot.style.transform = transform;
+      ring.style.transform = transform;
       dot.style.opacity = "1";
       ring.style.opacity = "1";
       const target = e.target as Element | null;
@@ -37,19 +36,11 @@ const CustomCursor = () => {
       ring.style.opacity = "0";
     };
 
-    const animate = () => {
-      ringX += (mouseX - ringX) * 0.15;
-      ringY += (mouseY - ringY) * 0.15;
-      ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
-      frame = requestAnimationFrame(animate);
-    };
-    animate();
 
     window.addEventListener("mousemove", onMove);
     document.addEventListener("mouseleave", onLeave);
 
     return () => {
-      cancelAnimationFrame(frame);
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
       document.documentElement.classList.remove("custom-cursor");
